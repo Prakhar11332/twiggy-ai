@@ -1,2 +1,4 @@
 mcp>=1.10,<2
 uvicorn
+psycopg[binary]>=3.2
+python-dotenv
