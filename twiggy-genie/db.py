@@ -62,6 +62,13 @@ CREATE TABLE IF NOT EXISTS orders (
     items JSONB NOT NULL,
     total DOUBLE PRECISION NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS chat_sessions (
+    session_id TEXT PRIMARY KEY,
+    uid TEXT NOT NULL REFERENCES users(uid) ON DELETE CASCADE,
+    state JSONB NOT NULL DEFAULT '{}'::jsonb,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
 """
 
 _local = threading.local()

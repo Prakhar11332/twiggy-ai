@@ -1,9 +1,12 @@
-"""Remote MCP server (Streamable HTTP at /mcp) plus auth and REST endpoints."""
+"""Remote MCP server (Streamable HTTP at /mcp) plus auth, REST, and Genie web app."""
+import json
 import os
+from pathlib import Path
 import uvicorn
 from pydantic import BaseModel
 from mcp.server.fastmcp import FastMCP, Context
-from starlette.responses import JSONResponse
+from starlette.responses import HTMLResponse, JSONResponse, StreamingResponse
+import agent
 import core
 
 mcp = FastMCP("twiggy", host="0.0.0.0", stateless_http=True, json_response=True)
@@ -240,6 +243,42 @@ async def rest_profile(req):
         return JSONResponse(core.update_profile(uid, **kwargs))
     except (ValueError, TypeError, AttributeError) as e:
         return error(str(e))
+
+
+@mcp.custom_route("/", methods=["GET"])
+async def index(req):
+    html = (Path(__file__).parent / "static" / "index.html").read_text()
+    return HTMLResponse(html)
+
+
+@mcp.custom_route("/api/chat", methods=["POST"])
+async def chat(req):
+    uid = auth_user(req)
+    if not uid:
+        return error("unauthorized", 401)
+    token = req.headers.get("authorization", "").removeprefix("Bearer ").strip()
+    try:
+        b = await req.json()
+        message = str(b.get("message", "")).strip()
+        session_id = str(b.get("session_id", "")).strip() or f"default-{uid}"
+        if not message:
+            return error("message is required")
+    except (ValueError, TypeError, AttributeError) as e:
+        return error(str(e))
+
+    async def event_stream():
+        try:
+            async for chunk in agent.run_chat_turn(uid, token, session_id, message):
+                yield chunk
+        except Exception as e:
+            msg = str(e.exceptions[0]) if isinstance(e, BaseExceptionGroup) and e.exceptions else str(e)
+            yield f"event: error\ndata: {json.dumps({'error': msg})}\n\n"
+
+    return StreamingResponse(
+        event_stream(),
+        media_type="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )
 
 
 app = mcp.streamable_http_app()
