@@ -260,7 +260,7 @@ async def _call_gemini(api_key: str, model: str, contents: list[dict], tool_decl
         "tools": [{"functionDeclarations": tool_decls}],
         "generationConfig": {"temperature": 0.2},
     }
-    return await _post_with_retry(url, params={"key": api_key}, json_body=payload)
+    return await _post_with_retry(url, headers={"x-goog-api-key": api_key}, json_body=payload)
 
 
 async def _call_groq(api_key: str, model: str, messages: list[dict], tools: list[dict]) -> dict:
