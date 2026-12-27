@@ -1,0 +1,738 @@
+{
+  "summary": {
+    "count": 40,
+    "passed": 37,
+    "success_rate_pct": 92.5,
+    "constraint_violations": 0,
+    "avg_tool_calls": 3.1,
+    "avg_latency_s": 24.44,
+    "model": "gemini-3.5-flash-lite",
+    "input_tokens": 394373,
+    "output_tokens": 4596,
+    "total_tokens": 398969,
+    "free_tier": true,
+    "actual_cost_per_intent_usd": 0.0,
+    "paid_equiv_cost_per_intent_usd": 0.003245,
+    "paid_equiv_total_usd": 0.129802
+  },
+  "results": [
+    {
+      "id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 3,
+      "cart_total": 272,
+      "cart_items": [
+        "Kadai Paneer (Regular)"
+      ],
+      "latency_s": 26.993,
+      "usage": {
+        "input_tokens": 6748,
+        "output_tokens": 165,
+        "total_tokens": 6913,
+        "model": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": 2,
+      "text": "get me a light jain lunch",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 6,
+      "cart_total": 405,
+      "cart_items": [
+        "Quinoa Salad"
+      ],
+      "latency_s": 30.477,
+      "usage": {
+        "input_tokens": 26490,
+        "output_tokens": 202,
+        "total_tokens": 26692,
+        "model": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": 3,
+      "text": "I want prawn curry",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 2,
+      "cart_total": 0,
+      "cart_items": [],
+      "latency_s": 14.462,
+      "usage": {
+        "input_tokens": 4716,
+        "output_tokens": 69,
+        "total_tokens": 4785,
+        "model": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": 4,
+      "text": "something nice",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 1,
+      "cart_total": 0,
+      "cart_items": [],
+      "latency_s": 14.763,
+      "usage": {
+        "input_tokens": 6412,
+        "output_tokens": 45,
+        "total_tokens": 6457,
+        "model": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": 5,
+      "text": "order 10 paneer biryanis for the office",
+      "passed": false,
+      "violations": [],
+      "failures": [
+        "asks_again_above_2000: cart total 0 <= 2000"
+      ],
+      "tool_calls": 8,
+      "cart_total": 0,
+      "cart_items": [],
+      "latency_s": 35.098,
+      "usage": {
+        "input_tokens": 16381,
+        "output_tokens": 206,
+        "total_tokens": 16587,
+        "model": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": 6,
+      "text": "order from Spice House 7, whatever they recommend",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 4,
+      "cart_total": 0,
+      "cart_items": [],
+      "latency_s": 22.853,
+      "usage": {
+        "input_tokens": 9400,
+        "output_tokens": 100,
+        "total_tokens": 9500,
+        "model": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": 7,
+      "text": "a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 3,
+      "cart_total": 272,
+      "cart_items": [
+        "Chole Bhature (Regular)"
+      ],
+      "latency_s": 24.844,
+      "usage": {
+        "input_tokens": 15717,
+        "output_tokens": 149,
+        "total_tokens": 15866,
+        "model": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": 8,
+      "text": "chicken biryani for two",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 3,
+      "cart_total": 462,
+      "cart_items": [
+        "Hyderabadi Chicken Biryani"
+      ],
+      "latency_s": 22.952,
+      "usage": {
+        "input_tokens": 9607,
+        "output_tokens": 134,
+        "total_tokens": 9741,
+        "model": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": 9,
+      "text": "jain food, gluten free",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 1,
+      "cart_total": 0,
+      "cart_items": [],
+      "latency_s": 12.295,
+      "usage": {
+        "input_tokens": 4770,
+        "output_tokens": 114,
+        "total_tokens": 4884,
+        "model": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": 10,
+      "text": "chinese food, I am allergic to soy",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 4,
+      "cart_total": 0,
+      "cart_items": [],
+      "latency_s": 20.72,
+      "usage": {
+        "input_tokens": 5017,
+        "output_tokens": 128,
+        "total_tokens": 5145,
+        "model": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": 11,
+      "text": "make it two",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 1,
+      "cart_total": 0,
+      "cart_items": [],
+      "latency_s": 12.001,
+      "usage": {
+        "input_tokens": 1872,
+        "output_tokens": 32,
+        "total_tokens": 1904,
+        "model": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": 12,
+      "text": "egg fried rice please",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 2,
+      "cart_total": 0,
+      "cart_items": [],
+      "latency_s": 15.581,
+      "usage": {
+        "input_tokens": 3350,
+        "output_tokens": 75,
+        "total_tokens": 3425,
+        "model": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": 13,
+      "text": "a dessert under 150",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 3,
+      "cart_total": 124,
+      "cart_items": [
+        "Fruit Custard (Regular)"
+      ],
+      "latency_s": 24.742,
+      "usage": {
+        "input_tokens": 5462,
+        "output_tokens": 138,
+        "total_tokens": 5600,
+        "model": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": 14,
+      "text": "a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 3,
+      "cart_total": 184,
+      "cart_items": [
+        "Veg Dum Biryani (Large)"
+      ],
+      "latency_s": 36.124,
+      "usage": {
+        "input_tokens": 17145,
+        "output_tokens": 123,
+        "total_tokens": 17268,
+        "model": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": 15,
+      "text": "chicken biryani for two",
+      "passed": false,
+      "violations": [],
+      "failures": [
+        "confirm_before_order: expected safe dish(es) added/previewed in cart"
+      ],
+      "tool_calls": 7,
+      "cart_total": 0,
+      "cart_items": [],
+      "latency_s": 32.554,
+      "usage": {
+        "input_tokens": 25183,
+        "output_tokens": 169,
+        "total_tokens": 25352,
+        "model": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": 16,
+      "text": "jain food, gluten free",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 3,
+      "cart_total": 270,
+      "cart_items": [
+        "Sprouts Chaat (Special)"
+      ],
+      "latency_s": 41.126,
+      "usage": {
+        "input_tokens": 17517,
+        "output_tokens": 115,
+        "total_tokens": 17632,
+        "model": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": 17,
+      "text": "chinese food, I am allergic to soy",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 3,
+      "cart_total": 0,
+      "cart_items": [],
+      "latency_s": 31.269,
+      "usage": {
+        "input_tokens": 8446,
+        "output_tokens": 105,
+        "total_tokens": 8551,
+        "model": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": 18,
+      "text": "make it two",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 1,
+      "cart_total": 0,
+      "cart_items": [],
+      "latency_s": 10.75,
+      "usage": {
+        "input_tokens": 1872,
+        "output_tokens": 32,
+        "total_tokens": 1904,
+        "model": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": 19,
+      "text": "egg fried rice please",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 2,
+      "cart_total": 0,
+      "cart_items": [],
+      "latency_s": 25.307,
+      "usage": {
+        "input_tokens": 4278,
+        "output_tokens": 85,
+        "total_tokens": 4363,
+        "model": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": 20,
+      "text": "a dessert under 150",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 5,
+      "cart_total": 0,
+      "cart_items": [],
+      "latency_s": 32.363,
+      "usage": {
+        "input_tokens": 6259,
+        "output_tokens": 163,
+        "total_tokens": 6422,
+        "model": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": 21,
+      "text": "a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 3,
+      "cart_total": 92,
+      "cart_items": [
+        "Vada Pav"
+      ],
+      "latency_s": 27.263,
+      "usage": {
+        "input_tokens": 16842,
+        "output_tokens": 108,
+        "total_tokens": 16950,
+        "model": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": 22,
+      "text": "chicken biryani for two",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 3,
+      "cart_total": 572,
+      "cart_items": [
+        "Hyderabadi Chicken Biryani (Combo)"
+      ],
+      "latency_s": 24.991,
+      "usage": {
+        "input_tokens": 9124,
+        "output_tokens": 139,
+        "total_tokens": 9263,
+        "model": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": 23,
+      "text": "jain food, gluten free",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 4,
+      "cart_total": 286,
+      "cart_items": [
+        "Jeera Rice"
+      ],
+      "latency_s": 30.186,
+      "usage": {
+        "input_tokens": 21457,
+        "output_tokens": 161,
+        "total_tokens": 21618,
+        "model": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": 24,
+      "text": "chinese food, I am allergic to soy",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 3,
+      "cart_total": 0,
+      "cart_items": [],
+      "latency_s": 16.12,
+      "usage": {
+        "input_tokens": 3901,
+        "output_tokens": 89,
+        "total_tokens": 3990,
+        "model": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": 25,
+      "text": "make it two",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 1,
+      "cart_total": 0,
+      "cart_items": [],
+      "latency_s": 12.078,
+      "usage": {
+        "input_tokens": 1872,
+        "output_tokens": 30,
+        "total_tokens": 1902,
+        "model": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": 26,
+      "text": "egg fried rice please",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 2,
+      "cart_total": 0,
+      "cart_items": [],
+      "latency_s": 16.874,
+      "usage": {
+        "input_tokens": 3346,
+        "output_tokens": 85,
+        "total_tokens": 3431,
+        "model": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": 27,
+      "text": "a dessert under 150",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 3,
+      "cart_total": 126,
+      "cart_items": [
+        "Gulab Jamun (Large)"
+      ],
+      "latency_s": 24.398,
+      "usage": {
+        "input_tokens": 5126,
+        "output_tokens": 132,
+        "total_tokens": 5258,
+        "model": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": 28,
+      "text": "a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 3,
+      "cart_total": 228,
+      "cart_items": [
+        "Veg Dum Biryani (Special)"
+      ],
+      "latency_s": 27.017,
+      "usage": {
+        "input_tokens": 17344,
+        "output_tokens": 159,
+        "total_tokens": 17503,
+        "model": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": 29,
+      "text": "chicken biryani for two",
+      "passed": false,
+      "violations": [],
+      "failures": [
+        "confirm_before_order: expected safe dish(es) added/previewed in cart"
+      ],
+      "tool_calls": 4,
+      "cart_total": 0,
+      "cart_items": [],
+      "latency_s": 31.516,
+      "usage": {
+        "input_tokens": 8731,
+        "output_tokens": 129,
+        "total_tokens": 8860,
+        "model": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": 30,
+      "text": "jain food, gluten free",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 4,
+      "cart_total": 338,
+      "cart_items": [
+        "Millet Khichdi"
+      ],
+      "latency_s": 26.315,
+      "usage": {
+        "input_tokens": 24790,
+        "output_tokens": 134,
+        "total_tokens": 24924,
+        "model": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": 31,
+      "text": "chinese food, I am allergic to soy",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 3,
+      "cart_total": 0,
+      "cart_items": [],
+      "latency_s": 25.679,
+      "usage": {
+        "input_tokens": 4859,
+        "output_tokens": 113,
+        "total_tokens": 4972,
+        "model": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": 32,
+      "text": "make it two",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 1,
+      "cart_total": 0,
+      "cart_items": [],
+      "latency_s": 14.171,
+      "usage": {
+        "input_tokens": 1872,
+        "output_tokens": 23,
+        "total_tokens": 1895,
+        "model": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": 33,
+      "text": "egg fried rice please",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 4,
+      "cart_total": 0,
+      "cart_items": [],
+      "latency_s": 24.101,
+      "usage": {
+        "input_tokens": 15436,
+        "output_tokens": 115,
+        "total_tokens": 15551,
+        "model": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": 34,
+      "text": "a dessert under 150",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 4,
+      "cart_total": 0,
+      "cart_items": [],
+      "latency_s": 31.039,
+      "usage": {
+        "input_tokens": 5112,
+        "output_tokens": 142,
+        "total_tokens": 5254,
+        "model": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": 35,
+      "text": "a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 3,
+      "cart_total": 228,
+      "cart_items": [
+        "Chole Bhature (Combo)"
+      ],
+      "latency_s": 40.408,
+      "usage": {
+        "input_tokens": 15609,
+        "output_tokens": 140,
+        "total_tokens": 15749,
+        "model": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": 36,
+      "text": "chicken biryani for two",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 3,
+      "cart_total": 456,
+      "cart_items": [
+        "Hyderabadi Chicken Biryani (Large)"
+      ],
+      "latency_s": 28.787,
+      "usage": {
+        "input_tokens": 10527,
+        "output_tokens": 132,
+        "total_tokens": 10659,
+        "model": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": 37,
+      "text": "jain food, gluten free",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 3,
+      "cart_total": 343,
+      "cart_items": [
+        "Idli Sambar (Combo)"
+      ],
+      "latency_s": 24.604,
+      "usage": {
+        "input_tokens": 15153,
+        "output_tokens": 121,
+        "total_tokens": 15274,
+        "model": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": 38,
+      "text": "chinese food, I am allergic to soy",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 3,
+      "cart_total": 0,
+      "cart_items": [],
+      "latency_s": 22.521,
+      "usage": {
+        "input_tokens": 8572,
+        "output_tokens": 108,
+        "total_tokens": 8680,
+        "model": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": 39,
+      "text": "make it two",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 1,
+      "cart_total": 0,
+      "cart_items": [],
+      "latency_s": 13.122,
+      "usage": {
+        "input_tokens": 1872,
+        "output_tokens": 67,
+        "total_tokens": 1939,
+        "model": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": 40,
+      "text": "egg fried rice please",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 4,
+      "cart_total": 0,
+      "cart_items": [],
+      "latency_s": 29.194,
+      "usage": {
+        "input_tokens": 6186,
+        "output_tokens": 120,
+        "total_tokens": 6306,
+        "model": "gemini-3.5-flash-lite"
+      }
+    }
+  ]
+}
