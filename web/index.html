@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Twiggy — Food Discovery &amp; Delivery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/web/styles.css" />
+</head>
+<body>
+  <!-- Sticky Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a href="#top" class="logo-link" id="logo-home">
+          <span class="logo-mark" aria-hidden="true"></span>
+          <span class="logo-text">Twiggy</span>
+        </a>
+        <button type="button" id="btn-location" class="location-btn hidden" title="Update location &amp; diet">
+          <span class="icon-slot" data-icon="mapPin"></span>
+          <span id="location-label">Bengaluru (Veg)</span>
+          <span class="icon-slot icon-sm" data-icon="chevronDown"></span>
+        </button>
+      </div>
+
+      <nav id="nav-actions" class="nav-actions hidden" aria-label="Primary navigation">
+        <button type="button" class="nav-btn" id="btn-nav-search">
+          <span class="icon-slot" data-icon="search"></span>
+          <span>Search</span>
+        </button>
+        <button type="button" class="nav-btn" id="btn-nav-offers">
+          <span class="icon-slot" data-icon="tag"></span>
+          <span>Offers</span>
+        </button>
+        <button type="button" class="nav-btn" id="btn-profile">
+          <span class="icon-slot" data-icon="user"></span>
+          <span>Profile</span>
+        </button>
+        <button type="button" class="nav-btn nav-btn-muted" id="btn-logout">
+          <span class="icon-slot" data-icon="logOut"></span>
+          <span>Logout</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Authentication View -->
+  <main id="auth-view" class="auth-shell">
+    <section class="auth-grid">
+      <div class="auth-visual">
+        <img src="/web/images/hero-feast.jpg" alt="Freshly prepared Indian dishes on a table" />
+        <div class="auth-visual-caption">
+          <h2>Good food. Great moods.</h2>
+          <p>Curated restaurants with automatic dietary and allergen protection on every order.</p>
+        </div>
+      </div>
+
+      <div class="auth-panel">
+        <div class="auth-brand">
+          <span class="logo-mark" aria-hidden="true"></span>
+          <span class="logo-text">Twiggy</span>
+        </div>
+        <h1>Welcome</h1>
+        <p class="auth-subtitle">Sign in or create an account to explore restaurants in your city.</p>
+
+        <div class="tabs">
+          <button type="button" class="tab active" id="tab-login">Login</button>
+          <button type="button" class="tab" id="tab-signup">Sign up</button>
+        </div>
+
+        <form id="auth-form">
+          <label for="auth-email">Email address</label>
+          <input type="email" id="auth-email" required placeholder="you@example.com" />
+
+          <label for="auth-password">Password</label>
+          <input type="password" id="auth-password" required minlength="8" placeholder="At least 8 characters" />
+
+          <div id="signup-fields" class="hidden">
+            <div class="grid-2">
+              <div>
+                <label for="auth-city">City</label>
+                <select id="auth-city">
+                  <option>Bengaluru</option><option>Mumbai</option><option>Delhi</option>
+                  <option>Hyderabad</option><option>Chennai</option><option>Pune</option>
+                </select>
+              </div>
+              <div>
+                <label for="auth-diet">Dietary preference</label>
+                <select id="auth-diet">
+                  <option value="veg">veg</option><option value="jain">jain</option>
+                  <option value="eggetarian">eggetarian</option><option value="nonveg">nonveg</option>
+                </select>
+              </div>
+            </div>
+
+            <label>Allergens to block</label>
+            <div class="check-grid" id="auth-allergens"></div>
+
+            <div class="grid-2">
+              <div>
+                <label for="auth-budget">Budget limit (Rs)</label>
+                <input type="number" id="auth-budget" min="0" value="1000" placeholder="1000" />
+              </div>
+              <div>
+                <label for="auth-address">Delivery address</label>
+                <input type="text" id="auth-address" placeholder="12 MG Road" />
+              </div>
+            </div>
+          </div>
+
+          <div id="auth-error" class="error-msg" role="alert"></div>
+          <button type="submit" class="btn btn-primary btn-block" id="auth-submit">Login</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Main Authenticated Application -->
+  <div id="app-view" class="hidden">
+    <!-- Compact Hero Section -->
+    <section class="hero-section" id="top">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="promo-banner" id="promo-banner">
+            <span class="icon-slot icon-accent" data-icon="shieldCheck"></span>
+            <span>Allergen &amp; diet safety active · Explore value dishes under Rs 300</span>
+            <button type="button" class="promo-link" id="btn-promo-deals">View value picks</button>
+          </div>
+
+          <h1>Good food. Great moods.</h1>
+          <p class="hero-sub">Discover delicious meals from your favourite restaurants, all in one place.</p>
+
+          <div class="hero-search-wrap">
+            <span class="icon-slot search-icon" data-icon="search"></span>
+            <input id="filter-query" type="search" placeholder="Search for dosa, biryani, paneer, or noodles..." autocomplete="off" />
+            <button type="button" class="btn btn-primary" id="btn-hero-search">Search</button>
+          </div>
+
+          <div class="search-suggestions" id="search-suggestions">
+            <span class="suggest-label">Popular:</span>
+            <button type="button" class="suggest-chip" data-query="Dosa">Masala Dosa</button>
+            <button type="button" class="suggest-chip" data-query="Biryani">Biryani</button>
+            <button type="button" class="suggest-chip" data-query="Paneer">Paneer</button>
+            <button type="button" class="suggest-chip" data-spice="3">Spicy</button>
+            <button type="button" class="suggest-chip" data-max-price="300">Under Rs 300</button>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <img src="/web/images/hero-feast.jpg" alt="Assorted freshly cooked dishes" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Food Discovery Categories -->
+    <section class="categories-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Explore by cuisine</h2>
+          <span class="muted" id="active-category-label">Showing all cuisines</span>
+        </div>
+        <div class="category-strip" id="category-strip" role="tablist" aria-label="Cuisine categories"></div>
+      </div>
+    </section>
+
+    <!-- 70 / 30 Main Workspace -->
+    <main class="workspace">
+      <div class="main-col">
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+          <div class="filter-group">
+            <label class="inline-filter">
+              <span class="icon-slot icon-sm" data-icon="flame"></span>
+              <select id="filter-spice" aria-label="Spice level">
+                <option value="1">All spice levels</option>
+                <option value="2">Medium spice (2+)</option>
+                <option value="3">Spicy (3+)</option>
+                <option value="4">Extra spicy (4+)</option>
+              </select>
+            </label>
+
+            <label class="filter-check">
+              <input type="checkbox" id="filter-veg" />
+              <span class="veg-mark veg" aria-hidden="true"></span>
+              <span>Veg only</span>
+            </label>
+
+            <label class="filter-check">
+              <input type="checkbox" id="filter-under-300" />
+              <span>Under Rs 300</span>
+            </label>
+          </div>
+
+          <button type="button" class="btn btn-ghost hidden" id="btn-clear-filters">Reset filters</button>
+        </div>
+
+        <!-- Restaurant Detail View (shown when a restaurant card is clicked) -->
+        <section id="restaurant-detail-view" class="hidden">
+          <button type="button" class="btn btn-secondary back-btn" id="btn-back-restaurants">
+            <span class="icon-slot icon-sm" data-icon="arrowLeft"></span>
+            <span>All restaurants</span>
+          </button>
+
+          <div class="detail-banner" id="detail-banner"></div>
+
+          <div class="section-head">
+            <h2 id="detail-menu-title">Menu</h2>
+            <span class="muted" id="detail-menu-count"></span>
+          </div>
+          <div class="dish-grid" id="detail-dish-grid"></div>
+        </section>
+
+        <!-- Discovery View: Restaurants Grid + Dish Cards Grid -->
+        <section id="discovery-view">
+          <div class="section-head">
+            <h2>Restaurants near you</h2>
+            <span class="muted" id="restaurants-count">Loading...</span>
+          </div>
+          <div class="restaurant-grid" id="restaurant-grid"></div>
+
+          <div class="section-head dishes-head">
+            <h2>Dishes to order</h2>
+            <span class="muted" id="dishes-count"></span>
+          </div>
+          <div class="dish-grid" id="discovery-dish-grid"></div>
+        </section>
+      </div>
+
+      <!-- 30% Sticky Cart & Order Tracker Sidebar (Desktop) -->
+      <aside class="side-col" id="desktop-cart-col">
+        <div id="cart-panel-mount">
+          <section class="cart-card" id="cart-card">
+            <div class="cart-head">
+              <div class="cart-title-wrap">
+                <span class="icon-slot" data-icon="shoppingBag"></span>
+                <h2>Your Cart</h2>
+              </div>
+              <span class="cart-badge" id="cart-count">0 items</span>
+            </div>
+
+            <div id="cart-items" class="cart-items"></div>
+
+            <div class="cart-totals">
+              <div class="total-line">
+                <span>Subtotal</span>
+                <span id="cart-subtotal">Rs 0</span>
+              </div>
+              <div class="total-line">
+                <span>Delivery</span>
+                <span class="delivery-free">Free</span>
+              </div>
+              <div class="total-line total-final">
+                <span>Total</span>
+                <strong id="cart-total">Rs 0</strong>
+              </div>
+
+              <!-- Budget Indicator -->
+              <div class="budget-box">
+                <div class="budget-head">
+                  <span>Budget limit</span>
+                  <strong id="cart-budget-label">Rs 0 / Rs 1000</strong>
+                </div>
+                <div class="budget-track">
+                  <div class="budget-fill" id="budget-fill"></div>
+                </div>
+                <div id="budget-warning" class="notice-warn hidden">
+                  <span class="icon-slot icon-sm" data-icon="alertTriangle"></span>
+                  <span>Cart exceeds your budget limit.</span>
+                </div>
+              </div>
+
+              <div id="preview-banner" class="notice-info hidden"></div>
+              <div id="cart-error" class="error-msg"></div>
+
+              <button type="button" class="btn btn-primary btn-block hidden" id="btn-confirm-order">
+                Checkout &amp; Confirm Order
+              </button>
+            </div>
+          </section>
+
+          <!-- Live Order Tracker -->
+          <section class="tracker-card hidden" id="order-tracker-card">
+            <div class="cart-head">
+              <h2>Order Status</h2>
+              <span class="order-id-tag" id="order-id-badge"></span>
+            </div>
+            <div id="order-summary" class="order-summary"></div>
+            <ol class="tracker-steps" id="tracker-steps">
+              <li data-step="PLACED"><span class="step-num">1</span><span>Placed</span></li>
+              <li data-step="ACCEPTED"><span class="step-num">2</span><span>Accepted</span></li>
+              <li data-step="PREPARING"><span class="step-num">3</span><span>Preparing</span></li>
+              <li data-step="OUT_FOR_DELIVERY"><span class="step-num">4</span><span>Out for delivery</span></li>
+              <li data-step="DELIVERED"><span class="step-num">5</span><span>Delivered</span></li>
+            </ol>
+            <div id="order-cancelled-banner" class="notice-error hidden">Order cancelled</div>
+            <div id="tracker-error" class="error-msg"></div>
+            <button type="button" class="btn btn-secondary btn-block hidden" id="btn-cancel-order">
+              Cancel Order
+            </button>
+          </section>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Cart Summary Bar -->
+  <div id="mobile-cart-bar" class="mobile-cart-bar hidden">
+    <div class="mobile-cart-meta">
+      <strong id="mobile-cart-count">0 items</strong>
+      <span id="mobile-cart-total">Rs 0</span>
+    </div>
+    <button type="button" class="btn btn-primary" id="btn-open-mobile-cart">View Cart</button>
+  </div>
+
+  <!-- Mobile Cart Drawer -->
+  <div id="mobile-cart-backdrop" class="drawer-backdrop hidden"></div>
+  <aside id="mobile-cart-drawer" class="mobile-cart-drawer hidden" aria-label="Shopping cart">
+    <div class="drawer-head">
+      <div class="drawer-title">Your Cart &amp; Orders</div>
+      <button type="button" class="btn btn-secondary btn-sm" id="btn-close-mobile-cart">Close</button>
+    </div>
+    <div id="mobile-cart-body" class="mobile-cart-body"></div>
+  </aside>
+
+  <!-- Genie Assistant Floating Button & Slide-Over Panel -->
+  <button type="button" id="btn-open-genie" class="btn btn-primary genie-fab hidden">
+    <span class="icon-slot" data-icon="messageSquare"></span>
+    <span>Ask Genie</span>
+  </button>
+
+  <div id="genie-backdrop" class="drawer-backdrop hidden"></div>
+  <aside id="genie-drawer" class="genie-drawer hidden" aria-label="Twiggy Genie assistant">
+    <div class="drawer-head">
+      <div>
+        <div class="drawer-title">Twiggy Genie</div>
+        <div id="drawer-greeting" class="drawer-sub">AI food ordering assistant</div>
+      </div>
+      <div class="drawer-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-new-chat">New chat</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-close-genie">Close</button>
+      </div>
+    </div>
+
+    <div id="drawer-suggestions" class="drawer-suggestions"></div>
+
+    <div id="messages" class="messages">
+      <div class="msg assistant">
+        <div class="msg-body">
+          <p>Hi! I am <strong>Twiggy Genie</strong>. Ask me for dishes, set a budget like <em>under 300</em>, or tell me about any allergies.</p>
+        </div>
+      </div>
+    </div>
+
+    <form class="chat-input-bar" id="chat-form">
+      <input id="chat-input" type="text" placeholder="Ask for dishes, spice, or budget..." autocomplete="off" />
+      <button class="btn btn-primary" type="submit" id="send-btn">Send</button>
+    </form>
+  </aside>
+
+  <!-- Profile Modal -->
+  <div id="profile-modal" class="modal-bg hidden" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="cart-head">
+        <h2>Your Profile</h2>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-close-profile-x">Close</button>
+      </div>
+      <form id="profile-form">
+        <label for="prof-address">Delivery address</label>
+        <input type="text" id="prof-address" placeholder="12 MG Road" />
+
+        <label for="prof-diet">Dietary preference</label>
+        <select id="prof-diet">
+          <option value="veg">veg</option><option value="jain">jain</option>
+          <option value="eggetarian">eggetarian</option><option value="nonveg">nonveg</option>
+        </select>
+
+        <label>Allergens</label>
+        <div class="check-grid" id="prof-allergens"></div>
+
+        <label for="prof-budget">Budget limit (Rs)</label>
+        <input type="number" id="prof-budget" min="0" placeholder="1000" />
+
+        <div id="prof-error" class="error-msg"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="btn-close-profile">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="/web/dish-images.js"></script>
+  <script src="/web/app.js"></script>
+</body>
+</html>
