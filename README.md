@@ -1,5 +1,12 @@
 # Twiggy — AI Food Ordering & MCP Platform
 
+**Live Demo:** https://twiggy-ai-iv2q.onrender.com
+
+### Try It Live
+1. Open [https://twiggy-ai-iv2q.onrender.com](https://twiggy-ai-iv2q.onrender.com) and switch to **Sign up** to create an account (pick your city, diet, allergens, and optional budget).
+2. Browse restaurants and dishes using the cuisine/spice/veg filters, or click **Ask Genie** at the bottom right and try a prompt like *"spicy veg dinner under 300"*.
+3. Add dishes to your cart (or let Genie add them), click **Checkout & Confirm Order** (or type `yes` after the preview—and `yes` again for orders above Rs 2000), then follow the live order tracker or cancel while `PLACED` / `ACCEPTED`.
+
 Twiggy Genie is a full-stack food discovery, ordering, and AI-assisted commerce platform built with Python, Starlette/FastMCP, Postgres, and a responsive web frontend.
 
 ## Project Structure
