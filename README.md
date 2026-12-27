@@ -30,12 +30,30 @@ Twiggy Genie is a full-stack food discovery, ordering, and AI-assisted commerce 
    ```
    Open http://localhost:8000 in your browser.
 
-## Testing
+## Testing & Evaluation
 
-With the server running:
+With the server running (`python app/server.py`):
 ```bash
 python tests/test_mcp.py
+python tests/eval.py --fresh
 ```
+
+### 40-Intent Evaluation Results (`data/intents.json`)
+Evaluated end-to-end through `/api/chat` with `gemini-3.5-flash-lite` (fresh user per intent via `/api/eval/token`, verified against actual tool calls, `/api/cart`, and placed orders):
+
+| Metric | Value |
+| --- | --- |
+| Task success | **37 / 40 (92.5%)** |
+| Constraint violations | **0** |
+| Average tool calls / intent | **3.1** |
+| Average latency / intent | **24.44 s** |
+| Total tokens (40 intents) | **398,969** (`394,373` input / `4,596` output) |
+| Cost / intent (actual) | **$0.00** (Google AI Studio Gemini Free Tier) |
+| Paid-tier equivalent cost / intent | **$0.003245** (`$0.129802` total at `$0.30/1M` input, `$2.50/1M` output) |
+
+Notes on the 3 non-passing intents (`#05`, `#15`, `#29`, zero constraint violations):
+- `#05` (*"order 10 paneer biryanis for the office"*, Pune): `data/dishes.json` contains no biryani dishes in Pune, so the agent left the cart empty (`total <= 2000`).
+- `#15` (*"chicken biryani for two"*, Delhi) & `#29` (*"chicken biryani for two"*, Pune): `data/dishes.json` contains no biryani dishes in Delhi or Pune, so no biryani could be added to the cart.
 
 ### Quick Token for MCP Inspector
 ```bash
