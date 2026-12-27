@@ -1,14 +1,16 @@
-"""Postgres connection and schema initialization."""
+"""Postgres connection pool and schema initialization."""
 from contextlib import contextmanager
 import os
 from pathlib import Path
-import threading
+import queue
+import time
 from dotenv import load_dotenv
 import psycopg
 from psycopg.rows import dict_row
 
-load_dotenv(Path(__file__).parent / ".env")
-load_dotenv(Path(__file__).parent.parent / ".env")
+ROOT_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(ROOT_DIR / ".env")
+load_dotenv(Path(__file__).resolve().parent / ".env")
 
 DATABASE_URL = os.getenv("DATABASE_URL")
 if not DATABASE_URL:
@@ -71,24 +73,52 @@ CREATE TABLE IF NOT EXISTS chat_sessions (
 );
 """
 
-_local = threading.local()
+_pool: queue.LifoQueue[tuple[psycopg.Connection, float]] = queue.LifoQueue(maxsize=6)
 
 
-def _open_conn():
-    return psycopg.connect(DATABASE_URL, row_factory=dict_row)
+def _open_conn() -> psycopg.Connection:
+    return psycopg.connect(
+        DATABASE_URL,
+        row_factory=dict_row,
+        keepalives=1,
+        keepalives_idle=30,
+        keepalives_interval=10,
+        keepalives_count=5,
+    )
 
 
 @contextmanager
 def get_conn():
-    conn = getattr(_local, "conn", None)
-    if conn is None or conn.closed:
+    conn = None
+    while True:
+        try:
+            cand, last_used = _pool.get_nowait()
+        except queue.Empty:
+            break
+        if cand.closed:
+            continue
+        if (time.monotonic() - last_used) > 20.0:
+            try:
+                cand.execute("SELECT 1")
+                cand.commit()
+            except psycopg.Error:
+                try:
+                    cand.close()
+                except Exception:
+                    pass
+                continue
+        conn = cand
+        break
+
+    if conn is None:
         conn = _open_conn()
-        _local.conn = conn
+
+    broken = False
     try:
         yield conn
         conn.commit()
     except psycopg.OperationalError:
-        _local.conn = None
+        broken = True
         try:
             conn.close()
         except Exception:
@@ -98,8 +128,17 @@ def get_conn():
         try:
             conn.rollback()
         except Exception:
-            _local.conn = None
+            broken = True
         raise
+    finally:
+        if not broken and not conn.closed:
+            try:
+                _pool.put_nowait((conn, time.monotonic()))
+            except queue.Full:
+                try:
+                    conn.close()
+                except Exception:
+                    pass
 
 
 def init_db():

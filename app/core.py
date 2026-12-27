@@ -2,9 +2,13 @@
 import hashlib, json, math, secrets, time
 from pathlib import Path
 from psycopg.types.json import Jsonb
-import db
 
-DATA = Path(__file__).parent / "data"
+try:
+    from app import db
+except ImportError:
+    import db
+
+DATA = Path(__file__).resolve().parent.parent / "data"
 RESTAURANTS = {r["id"]: r for r in json.loads((DATA / "restaurants.json").read_text())}
 DISHES = {d["id"]: d for d in json.loads((DATA / "dishes.json").read_text())}
 LIMIT, TTL, STEP = 2000, 300, 30

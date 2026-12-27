@@ -1,13 +1,17 @@
 """Remote MCP server (Streamable HTTP at /mcp) plus auth, REST, and Genie web app."""
 import json
+import mimetypes
 import os
 from pathlib import Path
 import uvicorn
 from pydantic import BaseModel
 from mcp.server.fastmcp import FastMCP, Context
-from starlette.responses import HTMLResponse, JSONResponse, StreamingResponse
-import agent
-import core
+from starlette.responses import HTMLResponse, JSONResponse, Response, StreamingResponse
+
+try:
+    from app import agent, core
+except ImportError:
+    import agent, core
 
 mcp = FastMCP("twiggy", host="0.0.0.0", stateless_http=True, json_response=True)
 
@@ -150,10 +154,16 @@ async def rest_search(req):
         min_spice = int(p["min_spice"]) if p.get("min_spice") else 1
         veg_only = p.get("veg_only", "").lower() in ("1", "true", "yes")
         limit = int(p["limit"]) if p.get("limit") else 10
-        return JSONResponse(core.search(
+        results = core.search(
             uid, p.get("query", ""), p.get("cuisine", ""),
             max_price, min_rating, max_eta, min_spice, veg_only, limit,
-        ))
+        )
+        for r in results:
+            meta = core.RESTAURANTS.get(r["restaurant_id"], {})
+            r["cuisine"] = meta.get("cuisine", "")
+            r["price_band"] = meta.get("price_band")
+            r["open_hours"] = meta.get("open_hours", "")
+        return JSONResponse(results)
     except ValueError as e:
         return error(str(e))
 
@@ -245,10 +255,22 @@ async def rest_profile(req):
         return error(str(e))
 
 
+WEB_DIR = (Path(__file__).resolve().parent.parent / "web").resolve()
+
+
 @mcp.custom_route("/", methods=["GET"])
 async def index(req):
-    html = (Path(__file__).parent / "static" / "index.html").read_text()
-    return HTMLResponse(html)
+    return HTMLResponse((WEB_DIR / "index.html").read_text())
+
+
+@mcp.custom_route("/web/{file_path:path}", methods=["GET"])
+async def web_assets(req):
+    rel = req.path_params.get("file_path", "")
+    target = (WEB_DIR / rel).resolve()
+    if not str(target).startswith(str(WEB_DIR)) or not target.is_file():
+        return error("not found", 404)
+    ctype, _ = mimetypes.guess_type(str(target))
+    return Response(target.read_bytes(), media_type=ctype or "application/octet-stream")
 
 
 @mcp.custom_route("/api/chat", methods=["POST"])
