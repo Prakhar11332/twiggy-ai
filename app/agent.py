@@ -60,6 +60,8 @@ Rules you MUST follow:
 
 
 def _mcp_url() -> str:
+    if url := os.getenv("MCP_URL", "").strip():
+        return url
     port = int(os.getenv("PORT", 8000))
     return f"http://127.0.0.1:{port}/mcp"
 

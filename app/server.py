@@ -13,7 +13,13 @@ try:
 except ImportError:
     import agent, core
 
-mcp = FastMCP("twiggy", host="0.0.0.0", stateless_http=True, json_response=True)
+mcp = FastMCP(
+    "twiggy",
+    host="0.0.0.0",
+    port=int(os.getenv("PORT", 8000)),
+    stateless_http=True,
+    json_response=True,
+)
 
 
 class Dish(BaseModel):
@@ -258,6 +264,11 @@ async def rest_profile(req):
 WEB_DIR = (Path(__file__).resolve().parent.parent / "web").resolve()
 
 
+@mcp.custom_route("/health", methods=["GET"])
+async def health(req):
+    return JSONResponse({"status": "ok"})
+
+
 @mcp.custom_route("/", methods=["GET"])
 async def index(req):
     return HTMLResponse((WEB_DIR / "index.html").read_text())
@@ -306,4 +317,10 @@ async def chat(req):
 app = mcp.streamable_http_app()
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=int(os.getenv("PORT", 8000)))
+    uvicorn.run(
+        app,
+        host="0.0.0.0",
+        port=int(os.getenv("PORT", 8000)),
+        proxy_headers=True,
+        forwarded_allow_ips="*",
+    )
