@@ -63,4 +63,4 @@ curl -X POST http://localhost:8000/api/eval/token \
 ```
 Connect MCP Inspector to `http://localhost:8000/mcp` (Streamable HTTP) with header `Authorization: Bearer <token>`.
 
-See [docs/overview.md](docs/overview.md) for architecture and guardrail details.
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/overview.md](docs/overview.md) for architecture and guardrail details.
